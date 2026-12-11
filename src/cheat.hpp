@@ -13,15 +13,15 @@ namespace Cheat
 
   bool setHealth(int value);
 
-  bool setBulletproofVest(int value);
+  bool setArmor(int value);
 
   bool setRiffleAmmo(int value);
 
   bool setPistolAmmo(int value);
-
-  bool setDualPistol();
-
-  bool setDualPistolAmmo(int value);
-
+  
   bool setGranade(int value);
+  
+  bool setDualPistol();
+  
+  bool setDualPistolAmmo(int value);
 }

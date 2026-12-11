@@ -37,7 +37,7 @@ namespace Cheat
     return false;
   }
 
-  bool setBulletproofVest(int value)
+  bool setArmor(int value)
   {
     std::vector<uintptr_t> offsets = {
         0x0017F110,
@@ -94,6 +94,25 @@ namespace Cheat
     return false;
   }
 
+  bool setGranade(int value)
+  {
+    std::vector<uintptr_t> offsets = {
+        0x0017F110,
+        0x0,
+        0x144};
+
+    auto result = Memory::resolvePointer(process, baseAddress, offsets);
+
+    if (result.has_value())
+    {
+      uintptr_t address = result.value();
+
+      return Memory::writeMemory<int>(process, address, value);
+    }
+
+    return false;
+  }
+
   bool setDualPistol()
   {
     std::vector<uintptr_t> offsets = {
@@ -119,25 +138,6 @@ namespace Cheat
         0x0017F110,
         0x0,
         0x148};
-
-    auto result = Memory::resolvePointer(process, baseAddress, offsets);
-
-    if (result.has_value())
-    {
-      uintptr_t address = result.value();
-
-      return Memory::writeMemory<int>(process, address, value);
-    }
-
-    return false;
-  }
-
-  bool setGranade(int value)
-  {
-    std::vector<uintptr_t> offsets = {
-        0x0017F110,
-        0x0,
-        0x144};
 
     auto result = Memory::resolvePointer(process, baseAddress, offsets);
 

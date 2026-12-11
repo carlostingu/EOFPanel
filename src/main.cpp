@@ -14,7 +14,7 @@ int main()
     while (true)
     {
       Cheat::setHealth(200);
-      Cheat::setBulletproofVest(100);
+      Cheat::setArmor(100);
       Cheat::setRiffleAmmo(40);
       // Cheat::setPistolAmmo(20);
       Cheat::setDualPistol();
