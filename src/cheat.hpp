@@ -19,6 +19,8 @@ namespace Cheat
 
   bool setPistolAmmo(int value);
 
+  bool setDualPistol();
+
   bool setDualPistolAmmo(int value);
 
   bool setGranade(int value);

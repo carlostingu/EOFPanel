@@ -39,7 +39,10 @@ namespace Cheat
 
   bool setBulletproofVest(int value)
   {
-    std::vector<uintptr_t> offsets = {};
+    std::vector<uintptr_t> offsets = {
+        0x0017F110,
+        0x0,
+        0xF0};
 
     auto result = Memory::resolvePointer(process, baseAddress, offsets);
 
@@ -55,7 +58,10 @@ namespace Cheat
 
   bool setRiffleAmmo(int value)
   {
-    std::vector<uintptr_t> offsets = {};
+    std::vector<uintptr_t> offsets = {
+        0x0017F110,
+        0x0,
+        0x140};
 
     auto result = Memory::resolvePointer(process, baseAddress, offsets);
 
@@ -71,7 +77,10 @@ namespace Cheat
 
   bool setPistolAmmo(int value)
   {
-    std::vector<uintptr_t> offsets = {};
+    std::vector<uintptr_t> offsets = {
+        0x0017F110,
+        0x0,
+        0x12C};
 
     auto result = Memory::resolvePointer(process, baseAddress, offsets);
 
@@ -85,9 +94,31 @@ namespace Cheat
     return false;
   }
 
+  bool setDualPistol()
+  {
+    std::vector<uintptr_t> offsets = {
+        0x0017F110,
+        0x0,
+        0x100};
+
+    auto result = Memory::resolvePointer(process, baseAddress, offsets);
+
+    if (result.has_value())
+    {
+      uintptr_t address = result.value();
+
+      return Memory::writeMemory<int>(process, address, 1);
+    }
+
+    return false;
+  }
+
   bool setDualPistolAmmo(int value)
   {
-    std::vector<uintptr_t> offsets = {};
+    std::vector<uintptr_t> offsets = {
+        0x0017F110,
+        0x0,
+        0x148};
 
     auto result = Memory::resolvePointer(process, baseAddress, offsets);
 
@@ -103,7 +134,10 @@ namespace Cheat
 
   bool setGranade(int value)
   {
-    std::vector<uintptr_t> offsets = {};
+    std::vector<uintptr_t> offsets = {
+        0x0017F110,
+        0x0,
+        0x144};
 
     auto result = Memory::resolvePointer(process, baseAddress, offsets);
 
